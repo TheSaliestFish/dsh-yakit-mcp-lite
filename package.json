@@ -1,0 +1,29 @@
+{
+  "name": "dsh-yakit-mcp-lite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yak(Yakit) MCP 轻量桥接：插件内自带 Streamable HTTP / SSE 握手，只暴露 4 个元工具（状态 / 远端工具检索 / 参数查询 / 通用转发），远端 200+ 个工具按需调用。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/**/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs/DETAIL.md",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT"
+}

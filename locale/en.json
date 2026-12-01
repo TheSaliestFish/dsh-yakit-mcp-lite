@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Yak MCP bridge lite",
+    "description": "Runs the Yak/Yakit MCP handshake itself and exposes only four meta tools: connection status, remote tool search, schema lookup, and raw forwarding to any of the remote tools.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Yak MCP 轻量桥接",
+    "description": "插件自己完成 Yak/Yakit MCP 握手，只暴露 4 个元工具：连接状态、远端工具检索、参数查询、通用转发，其余能力按需调用。",
+    "detail": "docs/DETAIL.md"
+  }
+}
