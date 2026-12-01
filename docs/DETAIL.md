@@ -32,7 +32,12 @@ yakit_call   { "tool": "create_web_fuzzer_tabs", "args": { "tabs": [ { "request"
 ## 和完整版的关系
 
 `dsh-yakit-mcp`（完整版）= 这 4 个 + `yakit_webfuzzer_flow`（建 Tab → 发包 → 取结果 → 截图一条龙）+ `yakit_screenshot`。
-两者同名工具实现相同，可共存；只想手动串流程、不要额外工具时用轻量版。
+
+两者四个工具同名，同时安装时**轻量版按工具粒度让位**：注册表报 `already registered` 就跳过该工具，其余照常注册，绝不把整行拖成 failed。
+
+- 想只用轻量版：先移除完整版（`plugin_manager` `remove_bundle` `dsh-yakit-mcp`），重启后这 4 个工具由轻量版提供
+- 想用完整版：保持现状即可，轻量版处于让位状态（0 个工具、不报错）
+- 两者都装但想看轻量版是否接管：`yakit_status` 的 `remoteToolCount` 任一版本都一样，区别只在完整版多两个工具
 
 ## 已知限制
 

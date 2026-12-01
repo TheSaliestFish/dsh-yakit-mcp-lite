@@ -33,7 +33,17 @@ export function apply(ctx, config = {}) {
   })
   const tools = buildTools(client, { timeoutSeconds })
 
-  for (const tool of tools) ctx.tools.register(tool)
+  // 与 dsh-yakit-mcp 共存时四个工具同名，注册表会抛 "tool ... is already registered"，
+  // 那样整个插件行会 failed。这里按工具粒度退让：已存在就跳过，其余照常注册。
+  // 结果：装完整版时轻量版自动让位（0 个工具，不报错）；卸掉完整版后接管。
+  for (const tool of tools) {
+    try {
+      ctx.tools.register(tool)
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      if (!message.includes('already registered')) throw error
+    }
+  }
 
   if (typeof ctx.effect === 'function') {
     ctx.effect(() => () => { void client.close() })

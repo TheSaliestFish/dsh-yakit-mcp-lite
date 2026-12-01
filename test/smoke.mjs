@@ -42,6 +42,15 @@ check('取 tool 参数', schema.name === 'execute_web_fuzzer_tab' && typeof sche
 const call = await registered.get('yakit_call').execute({ tool: 'now', args: {} })
 check('转发 now 工具', call.isError === false && call.text !== null, { text: String(call.text).slice(0, 60) })
 
+// 同名冲突（完整版在场）时必须优雅让位，不能把整行拖成 failed。
+const conflictCtx = {
+  tools: { register: () => { throw new Error('tool "yakit_status" is already registered') } },
+  effect: (fn) => fn(),
+}
+let survived = true
+try { apply(conflictCtx, {}) } catch { survived = false }
+check('同名冲突时优雅让位', survived, { expected: 'apply 不抛错' })
+
 const failed = results.filter((row) => !row.ok)
 console.log(`\n${results.length - failed.length}/${results.length} passed`)
 process.exitCode = failed.length === 0 ? 0 : 1
