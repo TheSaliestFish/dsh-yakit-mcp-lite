@@ -74,4 +74,4 @@ node test/smoke.mjs
 
 ## 许可
 
-MIT
+Apache-2.0（见 [LICENSE](LICENSE)）
